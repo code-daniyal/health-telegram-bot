@@ -31,8 +31,7 @@ if not TOKEN:
 
 if __name__ == "__main__":
     # 1. Сначала запускаем Flask в потоке
-    flask_thread = threading.Thread(target=run_flask)
-    flask_thread.setDaemon(True) # Старый добрый способ
+    flask_thread = threading.Thread(target=run_flask, daemon=True)
     flask_thread.start()
 
     # 2. Создаем приложение бота
