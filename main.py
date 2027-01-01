@@ -3,7 +3,7 @@ import threading
 import sys
 from flask import Flask
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters
-from handlers import start, handle_message
+from handlers import start, handle_message, reset_data
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -40,6 +40,7 @@ if __name__ == "__main__":
 
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+    app.add_handler(CommandHandler("reset", reset_data))  # Регистрация команды сброса
 
     print("Бот начинает Polling... 🚀", flush=True)
     
