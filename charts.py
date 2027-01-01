@@ -8,9 +8,19 @@ def create_bmi_chart(user_id):
     if not records:
         return None
 
-    weights = [record["weight"] for record in records]
-    bmis = [record["bmi"] for record in records]
-    labels = list(range(1, len(records) + 1))
+    weights = []
+    bmis = []
+    for record in records:
+        try:
+            weights.append(float(record["weight"]))
+            bmis.append(float(record["bmi"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+
+    if not weights or not bmis:
+        return None
+
+    labels = list(range(1, len(weights) + 1))
 
     fig, ax = plt.subplots(figsize=(6, 4))
     buffer = io.BytesIO()
